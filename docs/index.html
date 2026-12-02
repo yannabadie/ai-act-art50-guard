@@ -236,6 +236,13 @@
         <label class="check-item"><input type="checkbox" class="risk-cb" value="art4_internal" checked><span><strong>Outils IA internes productivité (Art. 4 — Obligation de moyens)</strong> : copilotes code, rédaction, analyse interne par les collaborateurs.</span></label>
 
         <div id="risk-result" class="tier-box tier-art50" aria-live="polite"></div>
+
+        <div id="certified-export-cta" style="margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--purple-soft);border:1px solid var(--purple-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="font-size:0.82rem;color:var(--ink-2);max-width:44ch;">
+            <strong>Besoin d'une attestation Art. 50 horodatée pour audit client ?</strong> Débloquez l'export <strong>JSON SHA-256 + SARIF 2.1.0 + PDF A4 imprimable</strong> sur les 4 Actions RegTech UE (29 € one-shot / 500 scans CI, facture Stripe B2B avec SIREN/TVA).
+          </div>
+          <a class="btn btn-primary" href="https://eu-public-intelligence-worker.eu-us-opendata-worker.workers.dev/v1/regtech/buy?action=ai-act-art50-guard&source=pages" target="_blank" rel="noopener noreferrer" data-checkout-slot="stripe-regtech-pack-29">Pack Audit Certifié SHA-256 (29 €) →</a>
+        </div>
       </div>
 
       <!-- Art. 50 Disclosure Banner Generator -->
@@ -291,6 +298,7 @@
         <button type="button" class="btn btn-primary" id="btn-add-sys">+ Ajouter au registre</button>
         <button type="button" class="btn btn-emerald" id="btn-dl-csv">⬇ Exporter Registre CSV (Excel)</button>
         <button type="button" class="btn" id="btn-dl-json">⬇ Exporter Registre JSON</button>
+        <a class="btn btn-dark" href="https://eu-public-intelligence-worker.eu-us-opendata-worker.workers.dev/v1/regtech/buy?action=ai-act-art50-guard&source=pages" target="_blank" rel="noopener noreferrer" data-checkout-slot="stripe-regtech-pack-29">Export Certifié SHA-256 / SARIF (29 €) →</a>
       </div>
 
       <table class="reg-table" id="inv-table">
@@ -371,11 +379,11 @@
   (function () {
     "use strict";
 
-    // LIVE Gumroad MoR checkout URLs + reserved Polar.sh recurring upgrade slot.
+    // LIVE Stripe Direct Certified CI Pack + Gumroad MoR checkout URLs.
     var CHECKOUT_MAP = {
+      "stripe-regtech-pack-29": "https://eu-public-intelligence-worker.eu-us-opendata-worker.workers.dev/v1/regtech/buy?action=ai-act-art50-guard&source=pages",
       "gumroad-eu-guide-24": "https://yannabadi.gumroad.com/l/eu-compliance-2026-2027-guide",
-      "gumroad-eu-notion-29": "https://yannabadi.gumroad.com/l/eu-compliance-2026-2027-notion-pack",
-      "polar-monitoring-upgrade": ""
+      "gumroad-eu-notion-29": "https://yannabadi.gumroad.com/l/eu-compliance-2026-2027-notion-pack"
     };
     var slotLinks = document.querySelectorAll("a[data-checkout-slot]");
     for (var s = 0; s < slotLinks.length; s++) {
